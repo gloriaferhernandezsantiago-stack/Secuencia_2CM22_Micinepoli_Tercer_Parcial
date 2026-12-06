@@ -1,0 +1,9 @@
+module com.mycompany.micinepoli {
+    requires javafx.controls;
+    requires javafx.fxml;
+    requires java.sql;
+    requires java.desktop;
+
+    opens com.mycompany.micinepoli to javafx.fxml;
+    exports com.mycompany.micinepoli;
+}

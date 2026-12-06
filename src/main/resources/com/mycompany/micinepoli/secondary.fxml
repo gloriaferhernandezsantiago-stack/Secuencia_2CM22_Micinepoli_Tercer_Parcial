@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" prefHeight="680.0" prefWidth="1024.0"
+            style="-fx-background-color: #09090b;"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.micinepoli.SecondaryController">
+
+    <top>
+        <HBox spacing="10.0" style="-fx-background-color: rgba(15, 15, 25, 0.95);">
+            <padding>
+                <Insets top="12.0" right="16.0" bottom="12.0" left="16.0"/>
+            </padding>
+            <Button text="Cartelera" onAction="#irACartelera"/>
+            <Button text="Todas" onAction="#mostrarTodasPeliculas"/>
+            <Button text="Estrenos" onAction="#mostrarEstrenos"/>
+            <Button text="Preventa" onAction="#mostrarPreventa"/>
+            <Button text="Dulcería" onAction="#irADulceria"/>
+            <Button text="Ir a Pago" onAction="#irAPago"/>
+            <Button text="Admin" onAction="#irAAdmin" style="-fx-background-color: #f59e0b; -fx-text-fill: black; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="stackPrincipal">
+            <VBox fx:id="vistaCartelera" spacing="12.0">
+                <padding>
+                    <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+                </padding>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                            style="-fx-background: transparent; -fx-background-color: transparent;">
+                    <FlowPane fx:id="contenedorPeliculas" hgap="14.0" vgap="14.0"/>
+                </ScrollPane>
+            </VBox>
+
+            <VBox fx:id="vistaDulceria" spacing="12.0" visible="false" managed="false">
+                <padding>
+                    <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+                </padding>
+                <ImageView fx:id="imgBannerDulceria" fitHeight="140.0" fitWidth="420.0" preserveRatio="true"/>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                            style="-fx-background: transparent; -fx-background-color: transparent;">
+                    <FlowPane fx:id="contenedorCombos" hgap="14.0" vgap="14.0"/>
+                </ScrollPane>
+            </VBox>
+
+            <VBox fx:id="vistaPago" spacing="10.0" visible="false" managed="false">
+                <padding>
+                    <Insets top="18.0" right="24.0" bottom="18.0" left="24.0"/>
+                </padding>
+                <Label text="Resumen y Pago" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblPeliculaSeleccionada" style="-fx-text-fill: white;"/>
+                <ComboBox fx:id="cmbHorario"/>
+                <FlowPane fx:id="contenedorAsientos" hgap="8.0" vgap="8.0"/>
+                <Label fx:id="lblResumenAsientos" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblResumenCombos" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblTotalPagar" style="-fx-text-fill: #facc15; -fx-font-weight: bold;"/>
+                <HBox spacing="12.0">
+                    <RadioButton fx:id="rbCredito" text="Crédito" style="-fx-text-fill: white;"/>
+                    <RadioButton fx:id="rbDebito" text="Débito" style="-fx-text-fill: white;"/>
+                </HBox>
+                <TextField fx:id="txtTitularTarjeta" promptText="Nombre en la tarjeta"/>
+                <TextField fx:id="txtNumeroTarjeta" promptText="Número de tarjeta"/>
+                <TextField fx:id="txtVigencia" promptText="Vigencia"/>
+                <PasswordField fx:id="txtCvv" promptText="Código de seguridad"/>
+                <Button text="Pagar" onAction="#procesarPago"/>
+            </VBox>
+
+            <VBox fx:id="vistaTicket" spacing="8.0" visible="false" managed="false">
+                <padding>
+                    <Insets top="18.0" right="24.0" bottom="18.0" left="24.0"/>
+                </padding>
+                <ImageView fx:id="imgPagoExitoso" fitHeight="140.0" fitWidth="320.0" preserveRatio="true"/>
+                <Label fx:id="lblTicketFolio" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblTicketPelicula" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblTicketHorario" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblTicketAsientos" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblTicketCombos" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblTicketTarjeta" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblTicketTotal" style="-fx-text-fill: #4ade80; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox fx:id="vistaAdmin" spacing="14.0" visible="false" managed="false"
+                  maxWidth="Infinity" maxHeight="Infinity" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: #0b0d13;">
+                <padding>
+                    <Insets top="20.0" right="28.0" bottom="20.0" left="28.0"/>
+                </padding>
+
+                <VBox fx:id="panelLoginAdmin" alignment="CENTER" spacing="12.0"
+                      maxWidth="Infinity" maxHeight="Infinity" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: rgba(11, 13, 19, 0.55);">
+                    <VBox spacing="12.0" prefWidth="420.0" maxWidth="420.0"
+                          style="-fx-background-color: #181b24; -fx-padding: 26; -fx-background-radius: 12; -fx-border-color: rgba(255,255,255,0.14); -fx-border-radius: 12;">
+                        <Label text="Acceso de Administrador" style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                        <Label text="Usuario" style="-fx-text-fill: #d4d4d8; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtUsuarioAdmin" promptText="Usuario"/>
+                        <Label text="Contraseña" style="-fx-text-fill: #d4d4d8; -fx-font-weight: bold;"/>
+                        <PasswordField fx:id="txtPasswordAdmin" promptText="Contraseña"/>
+                        <Button text="Iniciar sesión" maxWidth="Infinity" onAction="#iniciarSesionAdmin"
+                                style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 16;"/>
+                    </VBox>
+                </VBox>
+
+                <VBox fx:id="panelMenuAdmin" spacing="14.0" visible="false" managed="false"
+                      maxWidth="Infinity" maxHeight="Infinity" VBox.vgrow="ALWAYS">
+                    <HBox spacing="12.0" alignment="CENTER_LEFT">
+                        <Label text="Panel de Administrador" style="-fx-text-fill: #facc15; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                        <Button text="Cerrar sesión" onAction="#cerrarSesionAdmin"
+                                style="-fx-background-color: #e11d48; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <FlowPane hgap="10.0" vgap="8.0">
+                        <Button text="Agregar Película" onAction="#abrirSubAdminAgregar"
+                                style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;"/>
+                        <Button text="Editar / Eliminar Película" onAction="#abrirSubAdminEditar"
+                                style="-fx-background-color: #f59e0b; -fx-text-fill: black; -fx-font-weight: bold; -fx-padding: 8 14;"/>
+                        <Button text="Combos Dulcería" onAction="#abrirSubAdminCombos"
+                                style="-fx-background-color: #0ea5e9; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;"/>
+                        <Button text="Ventas y Asientos" onAction="#abrirSubAdminVentas"
+                                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;"/>
+                        <Button text="Contraseña e Imágenes" onAction="#abrirSubAdminSeguridad"
+                                style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;"/>
+                    </FlowPane>
+
+                    <StackPane fx:id="contenedorSubVistasAdmin" VBox.vgrow="ALWAYS">
+                        <VBox fx:id="subAdminAgregar" spacing="10.0"
+                              style="-fx-background-color: rgba(30, 34, 48, 0.94); -fx-padding: 18; -fx-background-radius: 10;">
+                            <Label text="Agregar Película" style="-fx-text-fill: #4ade80; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <HBox spacing="14.0">
+                                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                                    <HBox spacing="10.0">
+                                        <TextField fx:id="txtNuevoTitulo" promptText="Título" HBox.hgrow="ALWAYS"/>
+                                        <ComboBox fx:id="cmbNuevaCategoria"/>
+                                        <ComboBox fx:id="cmbNuevaClasificacion"/>
+                                        <TextField fx:id="txtNuevoPrecio" promptText="Precio (ej. 90)" prefWidth="120.0"/>
+                                    </HBox>
+                                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                        <TextField fx:id="txtNuevoHorario" promptText="Horarios (ej. 15:00 / 18:00 / 21:00)" HBox.hgrow="ALWAYS"/>
+                                        <TextField fx:id="txtNuevaImagen" promptText="Imagen o archivo adjunto" prefWidth="210.0"/>
+                                        <Button text="Adjuntar imagen..." onAction="#adjuntarImagenNuevaPelicula"
+                                                style="-fx-background-color: #374151; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                    </HBox>
+                                    <TextArea fx:id="txtNuevaSinopsis" promptText="Sinopsis de la película..." prefRowCount="3" wrapText="true"/>
+                                    <Button text="Guardar película" onAction="#agregarPeliculaAdmin"
+                                            style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                </VBox>
+                                <VBox spacing="6.0" alignment="CENTER" prefWidth="150.0"
+                                      style="-fx-background-color: #141722; -fx-padding: 10; -fx-background-radius: 8;">
+                                    <Label text="Vista previa" style="-fx-text-fill: #d4d4d8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    <ImageView fx:id="imgPreviewNuevaPelicula" fitWidth="120.0" fitHeight="160.0" preserveRatio="false"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+
+                        <VBox fx:id="subAdminEditar" spacing="10.0" visible="false" managed="false"
+                              style="-fx-background-color: rgba(30, 34, 48, 0.94); -fx-padding: 18; -fx-background-radius: 10;">
+                            <Label text="Editar o Eliminar Película" style="-fx-text-fill: #facc15; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <HBox spacing="10.0">
+                                <ComboBox fx:id="cmbPeliculaEditar" prefWidth="230.0"/>
+                                <ComboBox fx:id="cmbCategoriaEditar"/>
+                                <ComboBox fx:id="cmbClasificacionEditar"/>
+                                <TextField fx:id="txtPrecioPeliculaEditar" promptText="Nuevo precio" prefWidth="120.0"/>
+                            </HBox>
+                            <TextField fx:id="txtImagenPeliculaEditar" promptText="Archivo de imagen (ej. spiderman.png)"/>
+                            <TextArea fx:id="txtSinopsisPeliculaEditar" promptText="Nueva sinopsis..." prefRowCount="3" wrapText="true"/>
+                            <HBox spacing="10.0">
+                                <Button text="Guardar cambios" onAction="#guardarCambiosPeliculaAdmin"
+                                        style="-fx-background-color: #f59e0b; -fx-text-fill: black; -fx-font-weight: bold;"/>
+                                <Button text="Eliminar película" onAction="#eliminarPeliculaAdmin"
+                                        style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox fx:id="subAdminCombos" spacing="12.0" visible="false" managed="false"
+                              style="-fx-background-color: rgba(30, 34, 48, 0.94); -fx-padding: 18; -fx-background-radius: 10;">
+                            <Label text="Combos de Dulcería" style="-fx-text-fill: #38bdf8; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <HBox spacing="10.0">
+                                <ComboBox fx:id="cmbComboEditar" prefWidth="260.0"/>
+                                <TextField fx:id="txtPrecioComboEditar" promptText="Nuevo precio" prefWidth="130.0"/>
+                                <Button text="Actualizar combo" onAction="#actualizarPrecioComboAdmin"
+                                        style="-fx-background-color: #0ea5e9; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox fx:id="subAdminVentas" spacing="12.0" visible="false" managed="false"
+                              style="-fx-background-color: rgba(30, 34, 48, 0.94); -fx-padding: 18; -fx-background-radius: 10;">
+                            <Label text="Ventas y Asientos" style="-fx-text-fill: #60a5fa; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                <Button text="Limpiar asientos ocupados" onAction="#limpiarAsientosAdmin"
+                                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            </HBox>
+                            <ListView fx:id="lstBoletosAdmin" prefHeight="240.0"/>
+                        </VBox>
+
+                        <VBox fx:id="subAdminSeguridad" spacing="14.0" visible="false" managed="false"
+                              style="-fx-background-color: rgba(30, 34, 48, 0.94); -fx-padding: 18; -fx-background-radius: 10;">
+                            <Label text="Contraseña e Imágenes por Sección" style="-fx-text-fill: #c084fc; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <VBox spacing="8.0">
+                                <Label text="Cambiar contraseña" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <HBox spacing="10.0">
+                                    <PasswordField fx:id="txtNuevaPasswordAdmin" promptText="Nueva contraseña" prefWidth="220.0"/>
+                                    <Button text="Guardar contraseña" onAction="#cambiarPasswordAdminAction"
+                                            style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                </HBox>
+                            </VBox>
+                            <VBox spacing="8.0">
+                                <Label text="Imagen por sección" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                    <ComboBox fx:id="cmbSeccionImagen" prefWidth="210.0"/>
+                                    <TextField fx:id="txtImagenSeccion" promptText="Nombre de imagen (ej. dulceria.png)" prefWidth="240.0"/>
+                                    <Button text="Guardar imagen" onAction="#guardarImagenSeccionAdmin"
+                                            style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                </HBox>
+                                <ImageView fx:id="imgPreviewSeccion" fitHeight="120.0" fitWidth="240.0" preserveRatio="true"/>
+                            </VBox>
+                        </VBox>
+                    </StackPane>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

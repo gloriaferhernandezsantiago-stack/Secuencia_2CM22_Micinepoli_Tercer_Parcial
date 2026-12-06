@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="root"
+           prefHeight="650.0"
+           prefWidth="1000.0"
+           xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.micinepoli.PrimaryController">
+    <children>
+        <ImageView fx:id="imgFondoInicio"
+                   pickOnBounds="true"
+                   preserveRatio="false"
+                   smooth="true" />
+
+        <VBox alignment="BOTTOM_CENTER"
+              pickOnBounds="false"
+              StackPane.alignment="BOTTOM_CENTER">
+            <padding>
+                <Insets bottom="48.0" />
+            </padding>
+            <children>
+                <Button fx:id="btnEntrar"
+                        text="Entrar a Cartelera"
+                        onAction="#entrarCartelera"
+                        style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 17px; -fx-padding: 12 32; -fx-background-radius: 10; -fx-border-color: white; -fx-border-width: 2; -fx-border-radius: 10; -fx-cursor: hand;" />
+            </children>
+        </VBox>
+    </children>
+</StackPane>
